@@ -625,6 +625,25 @@ body:has(#app.home){background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%
 .tile.mix.off:before,.tile.mix.off:after{display:none}
 .boardpick{min-width:0}.boardpick .mw{width:min(100%,22vh,130px)}
 .mixsum{background:none;border:0;padding:0;margin:0 0 10px}
+/* Bingo-uitslag: draaiplaat weg, antwoorden scrollen zo nodig, bevestigknop altijd in beeld */
+#app.host .zc .stage{overflow-y:auto}
+#app.host .zc:has(.vchips) .wheelwrap{display:none}
+#app.host .zc:has(.vchips) .stage{flex:0 1 640px;align-self:stretch;display:flex;flex-direction:column;justify-content:safe center;padding-top:4px;padding-bottom:12px}
+#app.host .zc:has(.vchips) .stage>*{flex:none}
+#app.host .zc:has(.vchips) .stage>.vchips{flex:0 1 auto;min-height:64px;overflow-y:auto;align-content:flex-start;gap:8px}
+#app.host .stage .vchips .btn{min-height:0;padding:5px 10px;min-width:104px}
+#app.host .stage .vchips .va{font-size:clamp(18px,2.8vh,26px)}
+#app.host .stage .vchips~.spinbtn{align-self:center;margin:10px 0 0}
+#app.host .stage .songrow.met-hoes>.sleeve{width:clamp(84px,19vh,170px);margin:8px}
+#app.host .stage .songrow.met-hoes>.sleeve .vinyl{display:none}
+@media(max-height:700px){
+ #app.host .board:has(.vchips) :is(.z-top,.z-bottom){display:none}
+ #app.host .zc:has(.vchips) .stage>.chip{display:none}
+ #app.host .zc:has(.vchips) .stage .chk-note{padding:4px 10px;font-size:13px;margin:4px 0}
+ #app.host .stage .vchips .btn{flex-direction:row;gap:6px;align-items:baseline;min-width:0}
+ #app.host .stage .vchips~.spinbtn{margin-top:6px;padding:8px 24px}
+ #app.host .stage .songrow .clipcol .cliptile,#app.host .stage .songrow .clipcol .hearbtn{min-height:40px;padding:4px 8px}
+}
 </style>
 </head>
 <body>
