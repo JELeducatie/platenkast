@@ -599,6 +599,21 @@ body:has(#app.home){background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%
 .songrow.met-hoes>.sleeve{margin:var(--p) clamp(40px,7vh,70px) var(--p) var(--p)}
 .songrow.met-hoes>.card{align-self:center;padding:var(--p) 8px}
 @media(max-width:640px){.songrow .clipcol{align-self:stretch;flex:none}}
+
+.qside{flex:0 0 min(34%,340px);display:flex;flex-direction:column;gap:12px;justify-content:center;min-height:0;overflow:auto}
+.qside>.qscore{flex:none;overflow:visible}
+.regels{flex:none;background:#fdfbff;color:#17143a;border-radius:14px;padding:0 16px 14px;box-shadow:0 10px 24px #0007;overflow:hidden}
+.regels:before{content:"";display:block;height:14px;margin:0 -16px 10px;background:linear-gradient(#ff3d8b 0 33%,#ffd23f 33% 66%,#22d3d3 66%)}
+.regels h4{margin:0;font:400 clamp(19px,3vh,28px)/1.1 var(--disp)}
+.regels p{margin:4px 0 8px;font-size:clamp(13px,1.9vh,16px);line-height:1.35}
+.regels .r-v{display:grid;grid-template-columns:1fr 1fr;gap:6px;list-style:none;margin:0 0 10px;padding:0}
+.regels .r-v li{background:#17143a;color:#fff;border-radius:8px;padding:6px 8px;text-align:center;font-weight:600;font-size:clamp(13px,1.9vh,16px)}
+.regels dl{margin:0;display:grid;gap:3px}
+.regels dl div{display:flex;align-items:center;gap:10px}
+.regels dt{min-width:3.4em;text-align:center;border-radius:6px;padding:2px 6px;font-weight:700;font-size:clamp(14px,2.1vh,18px)}
+.regels dd{margin:0;font-size:clamp(13px,1.8vh,15px)}
+.regels .goed dt{background:#7cf58a}.regels .snel dt{background:#ffd23f}.regels .fout dt{background:#ff3d8b;color:#fff}.regels .niks dt{background:#dcdaf0}
+@media(max-width:700px){.qside{flex:none;overflow:visible}}
 </style>
 </head>
 <body>
@@ -1508,6 +1523,11 @@ function finSide(par){const pl=H.played||[],items=pl.map((c,i)=>[c,i]).filter(x=
  return `<div class="finside">${par===0?'<h4>📺 Terugkijken</h4>':'<h4>&nbsp;</h4>'}${items.map(([c,i])=>`<button class="fsong ${c.yt?'':'no'}" ${c.yt?`data-act="clipsong" data-i="${i}"`:'disabled'}><span class="fs-n">${i+1}</span><span class="fs-x"><b>${esc(cleanT(c.t))}</b><small>${esc(c.a)} · ${esc(c.y)}</small></span><span class="fs-p">${c.yt?'📺':'—'}</span></button>`).join('')}</div>`}
 /* platenspeler: arm omhoog = klaar om te starten, arm op de plaat = muziek speelt */
 const deckHtml=(label,on)=>`<div class="deck ${on?'on':''}"><div class="plat"></div><div class="lbl" id="${on?'tm':'dl'}">${label}</div><div class="arm"><i></i></div><span class="d-led"></span><span class="d-str"></span></div>`;
+/* spelregels als tracklist, alleen bij het aanmelden */
+const qRulesHtml=()=>`<div class="regels"><h4>Zo speel je</h4>
+ <p>Elke ronde krijg je 4 vragen op je telefoon.</p>
+ <ul class="r-v"><li>Jaar</li><li>Artiest</li><li>Titel</li><li>Groep of solo</li></ul>
+ <dl><div class="goed"><dt>+100</dt><dd>goed antwoord</dd></div><div class="snel"><dt>+50</dt><dd>hoogstens, voor snelheid</dd></div><div class="fout"><dt>−25</dt><dd>fout antwoord</dd></div><div class="niks"><dt>0</dt><dd>niets gekozen</dd></div></dl></div>`;
 function renderQuizHost(){
  app.className='host';
  const ps=qStand(),joinUrl=location.href.split('#')[0].split('?')[0]+'#j='+H.code;
@@ -1526,7 +1546,6 @@ function renderQuizHost(){
  if(H.err)stage=`<div class="card err">Verbindingsfout met de koppelserver (${esc(H.err)}). Controleer het internet.</div>`;
  else if(H.phase==='lobby')stage=!H.ready?`<div class="card center mut">Verbinden…</div>`:`<div class="qrrow"><div class="qr">${qrSvg(joinUrl)}</div>
    <div><div style="font-weight:800;font-size:18px">Spelers aanmelden</div><div class="code" style="text-align:left">${H.code}</div></div></div>
-   <div class="qrules">Elke ronde: 4 vragen over het nummer op je telefoon (jaar, artiest, titel, groep of solo).<br>Goed = <b>100</b> + tot <b>50</b> snelheidsbonus · fout = <b>−25</b> · niets = 0</div>
    <button class="spinbtn ${ps.length?'':'wait'}" data-act="qnext">${ps.length?'Start ronde 1':'Wacht op spelers…'}</button>`;
  else if(H.phase==='card'){
   stage=`<div class="qround">Ronde ${H.qn} van ${H.qmax}</div>${deckHtml('?',false)}
@@ -1550,7 +1569,7 @@ function renderQuizHost(){
    <div class="row"><button class="btn pri" data-act="qagain">Nog een keer</button><button class="btn" data-act="home">Stop</button></div></div>${finSide(1)}</div></div>`:'';
  app.innerHTML=`<div class="topbar"><div><b>⚡ Snelle feiten</b> <span class="tag">code ${esc(H.code)}</span></div>
   <div class="row"><button class="btn sm" data-act="join">👥 Spelers</button><button class="btn sm" data-act="home">Stop</button></div></div>
-  <div class="board qboard"><div class="qstage stage">${stage}</div><div class="qscore"><h3>Stand</h3><ol>${rows||'<li class="mut">Nog geen spelers</li>'}</ol></div></div>
+  <div class="board qboard"><div class="qstage stage">${stage}</div><div class="qside"><div class="qscore"><h3>Stand</h3><ol>${rows||'<li class="mut">Nog geen spelers</li>'}</ol></div>${H.phase==='lobby'?qRulesHtml():''}</div></div>
   ${fin}${H.joinov?joinHtml(Object.values(H.players),joinUrl):''}`;
  placeSp()}
 /* --- telefoon --- */
