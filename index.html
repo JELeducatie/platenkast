@@ -614,6 +614,17 @@ body:has(#app.home){background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%
 .regels dd{margin:0;font-size:clamp(13px,1.8vh,15px)}
 .regels .goed dt{background:#7cf58a}.regels .snel dt{background:#ffd23f}.regels .fout dt{background:#ff3d8b;color:#fff}.regels .niks dt{background:#dcdaf0}
 @media(max-width:700px){.qside{flex:none;overflow:visible}}
+/* Eigen mix: dezelfde knoppen en hoezen als Snelkeuze */
+.tabs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;margin:0 0 14px}
+.tabs .tab{min-width:0;font-size:clamp(11px,2.9vw,15px);background:#231f52;border:1px solid #453e8c;color:#fdfbff;border-radius:10px;padding:9px 2px}
+.tabs .tab.on{background:#ffd23f;border-color:#ffd23f;color:#17143a}
+.tabs .tab em{display:block;font-size:12px}
+.tile.mix b{overflow-wrap:anywhere;hyphens:auto}
+.tile.mix.on{outline:0}
+.tile.mix.off{background:transparent;color:#b9b4e0;box-shadow:inset 0 0 0 2px #453e8c}
+.tile.mix.off:before,.tile.mix.off:after{display:none}
+.boardpick{min-width:0}.boardpick .mw{width:min(100%,22vh,130px)}
+.mixsum{background:none;border:0;padding:0;margin:0 0 10px}
 </style>
 </head>
 <body>
@@ -801,8 +812,8 @@ function renderSetup(){
  const tabs=[['dec','Decennium','🗓️'],['gen','Muzieksoort','🎸'],['t2k','Top 2000','🏆'],['set','Thema','📀']].filter(t=>(t[0]!=='gen'||hasGen)&&(t[0]!=='t2k'||hasT2k));
  if(!tabs.some(t=>t[0]===SETUP.tab))SETUP.tab='dec';
  const k=SETUP.tab,off=offOf(k);
- const tiles=order[k].map(v=>{const[l,ic]=lab[k](v),on=!off.has(String(v));
-  return `<button class="tile t-${k} ${on?'on':''}" data-act="tog" data-dim="${k}" data-val="${esc(v)}"><span class="ti">${k==='dec'?'':ic}</span><b>${esc(l)}</b><small>${fac[k][v]} nummers</small></button>`}).join('');
+ const tiles=order[k].map(v=>{const[l]=lab[k](v),on=!off.has(String(v));
+  return `<button class="tile quick mix ${on?'on':'off'}" aria-pressed="${on}" data-act="tog" data-dim="${k}" data-val="${esc(v)}"><b>${esc(l)}</b><small>${fac[k][v]} ${fac[k][v]===1?'nummer':'nummers'}</small></button>`}).join('');
  const board=b=>`<button class="boardpick ${side===b?'sel':''}" data-act="pickside" data-side="${b}"><div class="mw">${wheelSvg(SIDES[b].cats)}</div>
    <b>Kant ${b}</b><small>${b==='A'?'Beginners · makkelijker':'Experts · titel &amp; artiest raden'}</small></button>`;
  const gm=localStorage.hb_mode==='paper'?'bingo':localStorage.hb_mode||'bingo',qn=+(localStorage.hb_qn||10),tlt=+(localStorage.hb_tlt||8);
@@ -825,8 +836,8 @@ function renderSetup(){
    ${pickMode()==='quick'?`<div class="tiles hoezen">${(()=>{const all=allReal();return QUICK.map(q=>[q,all.filter(q[3]).length]).filter(x=>x[1]).map(([q,n])=>`<button class="tile quick ${quickSel()[0]===q[0]?'on':''}" data-act="quick" data-q="${q[0]}"><b>${esc(q[1])}</b><small>${n} nummers</small></button>`).join('')})()}</div>
    <div class="trow"><span class="count"><b>${cur}</b> van ${tot} nummers</span></div>`
    :`<div class="mixsum"><span>${mixSummary(order)}</span>${Object.keys(DIMS).some(d=>offOf(d).size)?'<button class="btn sm" data-act="mixreset">↺ Wis alles</button>':''}</div>
-   <div class="tabs">${tabs.map(t=>`<button class="tab ${t[0]===k?'on':''}" data-act="tab" data-tab="${t[0]}">${t[2]} ${t[1]}${offOf(t[0]).size?` <em>${offOf(t[0]).size} uit</em>`:''}</button>`).join('')}</div>
-   <div class="tiles">${tiles}</div>
+   <div class="tabs">${tabs.map(t=>`<button class="tab ${t[0]===k?'on':''}" data-act="tab" data-tab="${t[0]}">${t[1]}${offOf(t[0]).size?` <em>${offOf(t[0]).size} uit</em>`:''}</button>`).join('')}</div>
+   <div class="tiles hoezen">${tiles}</div>
    <div class="trow"><button class="btn sm" data-act="allon">Alles aan</button><button class="btn sm" data-act="alloff">Alles uit</button>${k==='t2k'?'<button class="btn sm" data-act="onlyt2k">🏆 Alleen Top 2000</button>':''}
     <span class="count"><b>${cur}</b> van ${tot} nummers</span></div>`}</section>
  </div>
