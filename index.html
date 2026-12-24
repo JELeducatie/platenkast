@@ -589,6 +589,16 @@ body:has(#app.home){background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%
 @media(prefers-reduced-motion:reduce){.deck.on .plat{animation:none}}
 
 .sleeve .cover a,.sleeve .cover img{display:block;width:100%;height:100%;object-fit:cover}
+
+/* uitslag: alle blokken even breed, gelijke marge rondom */
+.qstage{--w:min(100%,900px);--p:clamp(10px,2vh,18px)}
+.qstage>.songrow,.qstage>.songrow.met-hoes,.qstage>.rstat,.qstage>.rfast{width:var(--w);box-sizing:border-box;margin-left:auto;margin-right:auto}
+.qstage>.rstat{margin-top:var(--p)}.qstage>.rfast{margin-top:8px}
+.songrow .clipcol{background:none;border:0;padding:var(--p);flex:0 0 clamp(170px,30%,260px);max-width:none;align-self:center;box-sizing:border-box}
+.songrow .clipcol .cliptile,.songrow .clipcol .hearbtn{flex:none;width:100%;min-height:54px;margin:0;padding:8px 10px;box-sizing:border-box}
+.songrow.met-hoes>.sleeve{margin:var(--p) clamp(40px,7vh,70px) var(--p) var(--p)}
+.songrow.met-hoes>.card{align-self:center;padding:var(--p) 8px}
+@media(max-width:640px){.songrow .clipcol{align-self:stretch;flex:none}}
 </style>
 </head>
 <body>
@@ -758,8 +768,6 @@ function renderHome(){
    <button class="door pri" data-act="setup"><b>Nieuw spel</b><small>Zet de iPad in het midden van de tafel</small></button>
    <button class="door" data-act="joinscreen"><b>Meedoen</b><small>Ik heb een code van de iPad</small></button>
   </div>
-  <button class="linkbtn" data-act="tvsetup">Alleen videoclips kijken</button>
-  <button class="linkbtn" data-act="test">Verbindingstest (voor school)</button>
   </div>`;
 }
 let SETUP={tab:'dec'};
