@@ -514,12 +514,38 @@ body.vizon .stage .big-t{text-shadow:none}
 
 /* jaren 80 */
 :root{--disp:"Righteous","Jost",sans-serif}
-body,body.wood{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27340%27%20height%3D%27340%27%20viewBox%3D%270%200%20260%20260%27%20opacity%3D%27.5%27%20fill%3D%27none%27%20stroke-width%3D%274%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M18%2040q10-14%2020%200t20%200%2020%200%27%20stroke%3D%27%2322d3d3%27/%3E%3Cpath%20d%3D%27M190%2030l18%2030h-36z%27%20stroke%3D%27%23ffd23f%27/%3E%3Ccircle%20cx%3D%27130%27%20cy%3D%27120%27%20r%3D%279%27%20stroke%3D%27%23ff3d8b%27/%3E%3Cpath%20d%3D%27M40%20170l22%2022m0-22l-22%2022%27%20stroke%3D%27%23a77bff%27/%3E%3Cpath%20d%3D%27M205%20150l10%2012-10%2012%2010%2012%27%20stroke%3D%27%23ff3d8b%27/%3E%3Cpath%20d%3D%27M110%20225h30%27%20stroke%3D%27%2322d3d3%27/%3E%3Ccircle%20cx%3D%27232%27%20cy%3D%27232%27%20r%3D%275%27%20fill%3D%27%23ffd23f%27/%3E%3Ccircle%20cx%3D%27105%27%20cy%3D%2745%27%20r%3D%274%27%20fill%3D%27%23fdfbff%27/%3E%3C/svg%3E") fixed,linear-gradient(#2a1f6b,#17143a) fixed;background-color:#17143a}
+body,body.wood{background:linear-gradient(#241c60,#17143a) fixed;background-color:#17143a}
+/* patroon alleen op het startscherm; elders rust */
+body:has(#app.home){background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27340%27%20height%3D%27340%27%20viewBox%3D%270%200%20260%20260%27%20opacity%3D%27.5%27%20fill%3D%27none%27%20stroke-width%3D%274%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M18%2040q10-14%2020%200t20%200%2020%200%27%20stroke%3D%27%2322d3d3%27/%3E%3Cpath%20d%3D%27M190%2030l18%2030h-36z%27%20stroke%3D%27%23ffd23f%27/%3E%3Ccircle%20cx%3D%27130%27%20cy%3D%27120%27%20r%3D%279%27%20stroke%3D%27%23ff3d8b%27/%3E%3Cpath%20d%3D%27M40%20170l22%2022m0-22l-22%2022%27%20stroke%3D%27%23a77bff%27/%3E%3Cpath%20d%3D%27M205%20150l10%2012-10%2012%2010%2012%27%20stroke%3D%27%23ff3d8b%27/%3E%3Cpath%20d%3D%27M110%20225h30%27%20stroke%3D%27%2322d3d3%27/%3E%3Ccircle%20cx%3D%27232%27%20cy%3D%27232%27%20r%3D%275%27%20fill%3D%27%23ffd23f%27/%3E%3Ccircle%20cx%3D%27105%27%20cy%3D%2745%27%20r%3D%274%27%20fill%3D%27%23fdfbff%27/%3E%3C/svg%3E") fixed,linear-gradient(#2a1f6b,#17143a) fixed}
 .logo,.plaque .logo{text-shadow:.045em .045em 0 #ff3d8b,.09em .09em 0 #22d3d3}
 .sleeve .cover{overflow:hidden}
 .sleeve .cover i{width:100%;height:100%;border-radius:0;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Crect%20width%3D%27100%27%20height%3D%27100%27%20fill%3D%27%23ffd23f%27/%3E%3Ccircle%20cx%3D%2738%27%20cy%3D%2740%27%20r%3D%2725%27%20fill%3D%27%23ff3d8b%27/%3E%3Cpath%20d%3D%27M62%2028L94%2082H34z%27%20fill%3D%27%23008f96%27/%3E%3Cpath%20d%3D%27M8%2084q7-12%2014%200t14%200%2014%200%27%20fill%3D%27none%27%20stroke%3D%27%2317143a%27%20stroke-width%3D%275%27%20stroke-linecap%3D%27round%27/%3E%3Cg%20fill%3D%27%2317143a%27%3E%3Ccircle%20cx%3D%2776%27%20cy%3D%2714%27%20r%3D%273%27/%3E%3Ccircle%20cx%3D%2787%27%20cy%3D%2714%27%20r%3D%273%27/%3E%3Ccircle%20cx%3D%2776%27%20cy%3D%2724%27%20r%3D%273%27/%3E%3Ccircle%20cx%3D%2787%27%20cy%3D%2724%27%20r%3D%273%27/%3E%3C/g%3E%3C/svg%3E") center/cover}
 .doors .door.pri b{text-shadow:2px 2px 0 #a81a5c}
 .stage .qround{text-shadow:2px 2px 0 #ff3d8b}
+
+/* ===== televisie jaren 80 ===== */
+.tvov{background:radial-gradient(ellipse at 50% 45%,#2a1f6b,#0b0920 75%)}
+.tvbox{background:linear-gradient(180deg,#4a4d55,#24262c 14%,#1b1c21 86%,#101115);border-radius:18px;box-shadow:0 24px 60px #000c,inset 0 2px 0 #ffffff40,inset 0 -3px 0 #0008}
+.tvscreenwrap{background:#08080a;border-radius:12px;box-shadow:inset 0 0 0 2px #9ea3ad,inset 0 6px 14px #000c}
+.tvscreen{border-radius:4% / 6%}
+.tvside{background:linear-gradient(180deg,#d9dce2,#a9adb6);border-radius:8px}
+.tvside:before{content:"";display:block;width:74%;height:9px;margin-bottom:8px;background:linear-gradient(#ff3d8b 0 33%,#ffd23f 33% 66%,#22d3d3 66%)}
+.tvbrand{font:400 clamp(12px,1.9vh,19px)/1.1 var(--disp);letter-spacing:0;color:#17143a;text-align:center}
+.tvknob,.tvskip .tvknob{aspect-ratio:auto;width:clamp(56px,8.4vh,82px);height:clamp(30px,5vh,48px);border-radius:5px;background:linear-gradient(#4a4d55,#1b1c21);box-shadow:0 4px 0 #6d717b,0 6px 9px #0006,inset 0 1px 0 #fff5}
+.tvknob::after{content:"";left:50%;top:50%;width:38%;height:5px;border-radius:2px;background:#22d3d3;box-shadow:0 0 7px #22d3d3;transform:translate(-50%,-50%);transition:none}
+.tvskip .tvknob{background:linear-gradient(#ff6aa8,#d81e6c);color:#fff}
+.tvskip .tvknob::after{box-shadow:none;transform:none}
+.tvctl:active .tvknob{transform:translateY(3px);box-shadow:0 1px 0 #6d717b}
+.tvlab{color:#17143a;text-transform:none;letter-spacing:0;font-family:var(--ui)}.tvlab small{color:#453e8c}
+.tvgrill{background:repeating-linear-gradient(#17181d 0 3px,#8d919b 3px 6px);border-radius:3px}
+/* breedbeeld: tv, ctouch en laptop */
+@media(min-aspect-ratio:3/2){
+ .tvbox{--h:min(91vh, calc((100vw - 310px) * .5625));gap:1.4vh}
+ .tvbox:before{content:"";flex:none;width:clamp(44px,6vw,120px);border-radius:8px;background:repeating-linear-gradient(#0c0d10 0 4px,#3a3d45 4px 9px);box-shadow:inset 0 0 14px #000}
+ .tvscreen{aspect-ratio:16/9;border-radius:2.4% / 4.2%}
+ .tvscreen iframe{top:-16.667%;left:-16.667%;width:133.334%;height:133.334%}
+ .tvscreen.fit iframe{top:0;left:0;width:100%;height:100%}
+}
 </style>
 </head>
 <body>
