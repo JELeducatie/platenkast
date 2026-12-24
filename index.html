@@ -546,6 +546,19 @@ body:has(#app.home){background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%
  .tvscreen iframe{top:-16.667%;left:-16.667%;width:133.334%;height:133.334%}
  .tvscreen.fit iframe{top:0;left:0;width:100%;height:100%}
 }
+
+/* compacte bediening: meer beeld, minder kast */
+.tvgrill,.tvbox:before,.tvside:before{display:none}
+.tvbox{gap:8px;padding:8px}
+.tvscreenwrap{padding:5px}
+.tvside{width:92px;justify-content:center;gap:clamp(6px,1.6vh,14px);padding:8px 6px}
+.tvside .tvctl{width:100%;gap:0;min-height:44px;justify-content:center;border-radius:6px;background:linear-gradient(#4a4d55,#1b1c21);box-shadow:0 3px 0 #6d717b,inset 0 1px 0 #fff5}
+.tvside .tvctl .tvknob{display:none}
+.tvside .tvctl .tvlab{color:#fff;font-size:13px}.tvside .tvctl .tvlab small{color:#22d3d3;font-size:11px}
+.tvside .tvskip{background:linear-gradient(#ff6aa8,#d81e6c);min-height:58px}.tvside .tvskip .tvlab small{color:#fff}
+.tvside .tvctl:active{transform:translateY(3px);box-shadow:0 0 0 #6d717b}
+@media(min-aspect-ratio:3/2){.tvbox{--h:min(calc(100vh - 36px), calc((100vw - 150px) * .5625))}}
+@media(orientation:portrait){.tvside{width:auto;flex-wrap:wrap}.tvside .tvctl{width:76px}}
 </style>
 </head>
 <body>
@@ -1318,6 +1331,7 @@ function tvOpen(c){if(!c||!c.yt)return;spPause();document.querySelector('.tvov')
   <div class="tvside"><div class="tvbrand">Platenkast</div>
    <button class="tvpwr" data-act="clipoff" aria-label="Zet de tv uit"><span class="pb"></span><span class="led"></span><span class="tvlab">Aan / uit</span></button>
    <div class="tvgrill"></div>
+   ${document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen?`<button class="tvctl" data-act="clipfull"><span class="tvknob"></span><span class="tvlab">Volledig<small>scherm</small></span></button>`:''}
    <button class="tvctl" data-act="clipvol" data-k="vol"><span class="tvknob"></span><span class="tvlab">Volume<small>100%</small></span></button>
    <button class="tvctl" data-act="clipfit" data-k="fit"><span class="tvknob"></span><span class="tvlab">Beeld<small>passend</small></span></button>
    <button class="tvctl" data-act="clippause" data-k="pause"><span class="tvknob"></span><span class="tvlab">Pauze<small>speelt</small></span></button>
@@ -1340,10 +1354,12 @@ A.tvskip=()=>tvNext();
 A.tvstart=()=>{const l=qShuffle(pool().filter(c=>c.yt));if(!l.length){alert('Geen clips bij deze keuze.');return}TV.list=l;TV.i=0;keepAwake();tvOpen(l[0])};
 A.tvsetup=()=>{localStorage.hb_mode='tv';renderSetup()};
 A.clipvol=()=>{TV.vol=VOLS[(VOLS.indexOf(TV.vol)+1)%VOLS.length];if(TV.vol){tvCmd('unMute');tvCmd('setVolume',[TV.vol])}else tvCmd('mute');tvSync()};
+A.clipfull=()=>{const d=document,e=d.documentElement;
+ if(d.fullscreenElement||d.webkitFullscreenElement)(d.exitFullscreen||d.webkitExitFullscreen).call(d);else (e.requestFullscreen||e.webkitRequestFullscreen).call(e)};
 A.clipfit=()=>{TV.auto=false;TV.fit=!TV.fit;tvSync()};
 A.clippause=()=>{TV.paused=!TV.paused;TV.userPaused=TV.paused;tvCmd(TV.paused?'pauseVideo':'playVideo');tvSync()};
 window.addEventListener('message',e=>{if(!/youtube/.test(e.origin||''))return;let d;try{d=typeof e.data==='string'?JSON.parse(e.data):e.data}catch{return}
- const i=d&&d.info;if(!i)return;const st=i.playerState;if(st===0&&TV.list){if(TV.playing)tvNext();return}if(st===1)TV.playing=true;if(st===1||st===2){TV.paused=st===2;tvSync()}
+ const i=d&&d.info;if(!i)return;const st=i.playerState;if(st===0&&TV.list){if(TV.playing)tvNext();return}if(st===1){TV.playing=true;tvCmd('unloadModule',['captions'])}if(st===1||st===2){TV.paused=st===2;tvSync()}
 });
 A.clipoff=()=>{const d=document.querySelector('.tvov');if(!d||d.dataset.closing)return;d.dataset.closing=1;TV.list=null;d.querySelector('.tvpwr')?.classList.add('down');tvCmd('pauseVideo');
  setTimeout(()=>d.querySelector('.tvscreen')?.classList.add('off'),180);setTimeout(()=>d.remove(),700)};
