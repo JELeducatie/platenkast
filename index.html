@@ -1329,7 +1329,13 @@ function tvOpen(c){if(!c||!c.yt)return;spPause();document.querySelector('.tvov')
   [300,900,1800,3000,4500].forEach(ms=>setTimeout(()=>{if(d.isConnected&&!TV.playing&&!TV.userPaused)tvCmd('playVideo')},ms))})}
 A.clip=()=>{TV.list=null;tvOpen(H&&H.card)};
 A.clipsong=d=>{TV.list=null;tvOpen(H&&H.played&&H.played[+d.i])};
-function tvNext(){if(!TV.list)return;TV.i=(TV.i+1)%TV.list.length;tvOpen(TV.list[TV.i])}
+/* de speler blijft staan en krijgt alleen een ander nummer: een nieuwe speler per clip geeft vaker reclame */
+function tvNext(){if(!TV.list)return;TV.i=(TV.i+1)%TV.list.length;const c=TV.list[TV.i],d=document.querySelector('.tvov');
+ if(!d||d.dataset.closing||!d.querySelector('iframe')){tvOpen(c);return}
+ TV.paused=false;TV.userPaused=false;TV.playing=false;tvCmd('loadVideoById',[c.yt]);
+ const t=d.querySelector('.tvtitle'),n=t.cloneNode(true);n.querySelector('.tt-a').textContent=c.a;n.querySelector('.tt-t').textContent=cleanT(c.t);n.querySelector('.tt-y').textContent=c.y;t.replaceWith(n);
+ d.querySelector('.tvskip small').textContent=(TV.i+1)+' / '+TV.list.length;tvSync();
+ [600,1500,3000].forEach(ms=>setTimeout(()=>{if(d.isConnected&&!TV.playing&&!TV.userPaused&&TV.list&&TV.list[TV.i]===c)tvCmd('playVideo')},ms))}
 A.tvskip=()=>tvNext();
 A.tvstart=()=>{const l=qShuffle(pool().filter(c=>c.yt));if(!l.length){alert('Geen clips bij deze keuze.');return}TV.list=l;TV.i=0;keepAwake();tvOpen(l[0])};
 A.tvsetup=()=>{localStorage.hb_mode='tv';renderSetup()};
@@ -1337,7 +1343,7 @@ A.clipvol=()=>{TV.vol=VOLS[(VOLS.indexOf(TV.vol)+1)%VOLS.length];if(TV.vol){tvCm
 A.clipfit=()=>{TV.auto=false;TV.fit=!TV.fit;tvSync()};
 A.clippause=()=>{TV.paused=!TV.paused;TV.userPaused=TV.paused;tvCmd(TV.paused?'pauseVideo':'playVideo');tvSync()};
 window.addEventListener('message',e=>{if(!/youtube/.test(e.origin||''))return;let d;try{d=typeof e.data==='string'?JSON.parse(e.data):e.data}catch{return}
- const i=d&&d.info;if(!i)return;const st=i.playerState;if(st===0&&TV.list){tvNext();return}if(st===1)TV.playing=true;if(st===1||st===2){TV.paused=st===2;tvSync()}
+ const i=d&&d.info;if(!i)return;const st=i.playerState;if(st===0&&TV.list){if(TV.playing)tvNext();return}if(st===1)TV.playing=true;if(st===1||st===2){TV.paused=st===2;tvSync()}
 });
 A.clipoff=()=>{const d=document.querySelector('.tvov');if(!d||d.dataset.closing)return;d.dataset.closing=1;TV.list=null;d.querySelector('.tvpwr')?.classList.add('down');tvCmd('pauseVideo');
  setTimeout(()=>d.querySelector('.tvscreen')?.classList.add('off'),180);setTimeout(()=>d.remove(),700)};
