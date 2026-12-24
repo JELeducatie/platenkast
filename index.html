@@ -559,6 +559,36 @@ body:has(#app.home){background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%
 .tvside .tvctl:active{transform:translateY(3px);box-shadow:0 0 0 #6d717b}
 @media(min-aspect-ratio:3/2){.tvbox{--h:min(calc(100vh - 36px), calc((100vw - 150px) * .5625))}}
 @media(orientation:portrait){.tvside{width:auto;flex-wrap:wrap}.tvside .tvctl{width:76px}}
+
+/* ===== speeltafel: meer jaren 80 ===== */
+.board{background:
+ linear-gradient(45deg,#ff3d8b 0 26px,#ffd23f 26px 44px,#22d3d3 44px 62px,#7b4dff 62px 80px,#0000 80px) left bottom/240px 240px no-repeat,
+ linear-gradient(225deg,#ff3d8b 0 26px,#ffd23f 26px 44px,#22d3d3 44px 62px,#7b4dff 62px 80px,#0000 80px) right top/240px 240px no-repeat,
+ radial-gradient(ellipse at 40% 48%,#4a37a8 0,#2b2271 45%,#1b1648 100%)}
+.stage .qround{font-size:clamp(22px,4.4vh,44px);text-shadow:.07em .07em 0 #ff3d8b,.14em .14em 0 #22d3d3;margin-bottom:clamp(8px,2vh,22px)}
+.deck{--h:clamp(130px,33vh,380px);position:relative;flex:none;width:calc(var(--h) * 1.36);height:var(--h);margin:0 auto clamp(8px,1.8vh,20px);border-radius:14px;background:linear-gradient(#e4e6ec,#a9adb8);box-shadow:0 8px 0 #6d717b,0 20px 34px #0009,inset 0 2px 0 #fff}
+.deck .plat{position:absolute;left:5%;top:6%;height:88%;aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 5px #6d717b,0 6px 14px #0008;background:conic-gradient(#fff0,#ffffff38 9%,#fff0 20%,#fff0 50%,#ffffff28 60%,#fff0 70%),repeating-radial-gradient(circle,#0d0a09 0 2px,#231c28 2px 4px)}
+.deck.on .plat{animation:slowspin 2.4s linear infinite}
+.deck .lbl{position:absolute;left:calc(var(--h) * .068 + var(--h) * .27);top:calc(var(--h) * .5);transform:translate(-50%,-50%);width:calc(var(--h) * .38);aspect-ratio:1;border-radius:50%;background:#ffd23f;color:#17143a;display:grid;place-items:center;font:700 calc(var(--h) * .17)/1 var(--ui);box-shadow:0 0 0 6px #ff3d8b}
+.deck .arm{position:absolute;right:11%;top:13%;width:5%;height:62%;transform-origin:50% 8%;transform:rotate(-4deg);transition:transform .8s ease}
+.deck .arm:before{content:"";position:absolute;left:50%;top:-2%;width:260%;aspect-ratio:1;border-radius:50%;transform:translateX(-50%);background:radial-gradient(circle,#4a4d55 30%,#d9dce2 34% 55%,#6d717b 60%)}
+.deck .arm i{position:absolute;left:32%;top:8%;width:36%;height:92%;border-radius:4px;background:linear-gradient(90deg,#f4f5f8,#8b8f99)}
+.deck .arm i:after{content:"";position:absolute;left:-90%;bottom:-4%;width:280%;height:15%;border-radius:4px;background:#ff3d8b;box-shadow:0 3px 6px #0007}
+.deck.on .arm{animation:naald .8s ease both}
+@keyframes naald{from{transform:rotate(-4deg)}to{transform:rotate(27deg)}}
+.deck .d-led{position:absolute;right:7%;bottom:9%;width:10px;height:10px;border-radius:50%;background:#7b6f80}
+.deck.on .d-led{background:#ff3b2f;box-shadow:0 0 10px #ff3b2f}
+.deck .d-str{position:absolute;right:14%;bottom:8%;width:16%;height:12px;background:linear-gradient(#ff3d8b 0 33%,#ffd23f 33% 66%,#22d3d3 66%)}
+.songrow.met-hoes{width:min(100%,980px);align-items:center;overflow:visible}
+.songrow.met-hoes>.sleeve{width:clamp(110px,24vh,230px);margin:0 clamp(44px,8vh,80px) 0 16px}
+.songrow.met-hoes>.sleeve .vinyl{left:44%}
+.songrow.met-hoes>.card{align-self:stretch}
+.qs-y{text-shadow:.05em .05em 0 #ff3d8b}
+.rs{border-top:5px solid #ff3d8b}.rs:nth-child(2){border-top-color:#ffd23f}.rs:nth-child(3){border-top-color:#22d3d3}.rs:nth-child(4){border-top-color:#a77bff}
+@media(max-width:900px){.songrow.met-hoes>.sleeve{display:none}}
+@media(prefers-reduced-motion:reduce){.deck.on .plat{animation:none}}
+
+.sleeve .cover a,.sleeve .cover img{display:block;width:100%;height:100%;object-fit:cover}
 </style>
 </head>
 <body>
@@ -695,6 +725,18 @@ function gridHtml(grid,marks,hintColors,tappable){
  return `<div class="grid" id="grid">${grid.map((c,i)=>{
   const hint=tappable&&!marks[i]&&hintColors&&hintColors.includes(c);
   return `<button class="cell c-${c} ${marks[i]?'on':''} ${hint?'hint':''}" ${marks[i]?`data-act="unmark" data-i="${i}"`:tappable?`data-act="mark" data-i="${i}"`:'disabled'}>${marks[i]?xmark(i):''}</button>`}).join('')}</div>`}
+
+/* albumhoes bij de uitslag: rechtstreeks van Spotify, nooit vóór de uitslag (dat zou het antwoord verraden) */
+const COVERS={};
+function coverOf(sp){return COVERS[sp]||(COVERS[sp]=fetch('https://open.spotify.com/oembed?url='+encodeURIComponent('https://open.spotify.com/track/'+sp))
+ .then(r=>r.ok?r.json():null).then(j=>j&&j.thumbnail_url||null).catch(()=>{delete COVERS[sp];return null}))}
+function showCover(){const row=app.querySelector('.songrow');if(!row||row.dataset.hoes||!H||!H.card||!H.card.sp)return;row.dataset.hoes=1;const sp=H.card.sp;
+ coverOf(sp).then(url=>{if(!url||!row.isConnected)return;const img=new Image();img.onload=()=>{if(!row.isConnected)return;
+  let sl=row.querySelector('.sleeve');
+  if(!sl){sl=document.createElement('div');sl.className='sleeve';sl.innerHTML='<div class="vinyl"></div><div class="cover"></div>';row.prepend(sl);row.classList.add('met-hoes')}
+  const a=document.createElement('a');a.href='https://open.spotify.com/track/'+sp;a.target='_blank';a.rel='noopener';a.title='Open in Spotify';img.alt='Albumhoes';a.appendChild(img);
+  sl.removeAttribute('aria-hidden');sl.querySelector('.cover').replaceChildren(a)};img.src=url})}
+new MutationObserver(showCover).observe(app,{childList:true,subtree:true});
 
 /* klikken afhandelen */
 const A={};
@@ -1456,6 +1498,8 @@ function qAwards(ps){
  return out.join('')}
 function finSide(par){const pl=H.played||[],items=pl.map((c,i)=>[c,i]).filter(x=>x[1]%2===par);
  return `<div class="finside">${par===0?'<h4>📺 Terugkijken</h4>':'<h4>&nbsp;</h4>'}${items.map(([c,i])=>`<button class="fsong ${c.yt?'':'no'}" ${c.yt?`data-act="clipsong" data-i="${i}"`:'disabled'}><span class="fs-n">${i+1}</span><span class="fs-x"><b>${esc(cleanT(c.t))}</b><small>${esc(c.a)} · ${esc(c.y)}</small></span><span class="fs-p">${c.yt?'📺':'—'}</span></button>`).join('')}</div>`}
+/* platenspeler: arm omhoog = klaar om te starten, arm op de plaat = muziek speelt */
+const deckHtml=(label,on)=>`<div class="deck ${on?'on':''}"><div class="plat"></div><div class="lbl" id="${on?'tm':'dl'}">${label}</div><div class="arm"><i></i></div><span class="d-led"></span><span class="d-str"></span></div>`;
 function renderQuizHost(){
  app.className='host';
  const ps=qStand(),joinUrl=location.href.split('#')[0].split('?')[0]+'#j='+H.code;
@@ -1477,16 +1521,16 @@ function renderQuizHost(){
    <div class="qrules">Elke ronde: 4 vragen over het nummer op je telefoon (jaar, artiest, titel, groep of solo).<br>Goed = <b>100</b> + tot <b>50</b> snelheidsbonus · fout = <b>−25</b> · niets = 0</div>
    <button class="spinbtn ${ps.length?'':'wait'}" data-act="qnext">${ps.length?'Start ronde 1':'Wacht op spelers…'}</button>`;
  else if(H.phase==='card'){
-  stage=`<div class="qround">Ronde ${H.qn} van ${H.qmax}</div>
+  stage=`<div class="qround">Ronde ${H.qn} van ${H.qmax}</div>${deckHtml('?',false)}
    ${H.card.sp?`<div id="spslot" class="spwrap"></div>${H.musicHelp?`<div class="helpmsg">👆 Tik zelf op de ▶ rechts in de speler. De tijd start vanzelf zodra je muziek hoort.</div>`:''}
    <button class="spinbtn music" data-act="music">Start de muziek</button>
    <div style="margin-top:14px"><button class="linkbtn" data-act="listen">Muziek speelt al? Start de tijd</button></div>`
    :`<a class="linkbtn" target="_blank" rel="noopener" href="https://open.spotify.com/search/${encodeURIComponent(H.card.t+' '+H.card.a)}">🔍 Zoek op Spotify</a><button class="spinbtn music" data-act="listen">Start de tijd</button>`}`}
  else if(H.phase==='listen')stage=`<div class="qround">Ronde ${H.qn} van ${H.qmax}</div>${H.card.sp?'<div id="spslot" class="spwrap"></div>':''}
-   <div class="big-t" id="tm">${H.left}</div><div class="bar"><i id="tbar" style="width:${H.left/QDUR*100}%"></i></div>
+   ${deckHtml(H.left,true)}<div class="bar"><i id="tbar" style="width:${H.left/QDUR*100}%"></i></div>
    <div class="qrules">⚡ Tik zo snel mogelijk op je telefoon!${ps.length>6?`<br><b>${nAns}</b> van ${ps.length} klaar`:''}</div>`;
  else if(H.phase==='reveal'||H.phase==='final')stage=`<div class="qround">Ronde ${H.qn} van ${H.qmax}</div>
-   <div class="songrow"><div class="card qsong"><div class="qs-t">${esc(cleanT(H.card.t))}</div><div class="qs-a">${esc(H.card.a)}</div><div class="qs-y">${esc(H.card.y)}${H.card.chk?' <span class="warn">⚠</span>':''}</div>
+   <div class="songrow met-hoes"><div class="sleeve" aria-hidden="true"><div class="vinyl"></div><div class="cover"><i></i></div></div><div class="card qsong"><div class="qs-t">${esc(cleanT(H.card.t))}</div><div class="qs-a">${esc(H.card.a)}</div><div class="qs-y">${esc(H.card.y)}${H.card.chk?' <span class="warn">⚠</span>':''}</div>
    ${H.card.g?`<div class="qs-g">${H.card.g==='groep'?'👥 Groep':'🎤 Solo'}</div>`:''}</div>${tvIcon()}</div>
    ${H.rstat?`<div class="rstat">${H.rstat.map(r=>`<div class="rs"><div class="rs-l">${esc(r.label)}</div><div class="rs-v">${r.right}<small>/${Object.keys(H.players).length}</small></div><div class="rs-b"><i style="width:${Object.keys(H.players).length?r.right/Object.keys(H.players).length*100:0}%"></i></div></div>`).join('')}</div>
    ${H.rfast?`<div class="rfast">⚡ Snelste goede antwoord: <b>${esc(H.rfast.name)}</b> in ${sec(H.rfast.t)}</div>`:''}`:''}
